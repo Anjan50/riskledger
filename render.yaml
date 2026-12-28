@@ -1,0 +1,38 @@
+# Render blueprint: one free web service. The database is a free Neon project; see "Put it online" in the README.
+services:
+  - type: web
+    name: riskledger
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health/readiness
+    autoDeployTrigger: checksPass
+    envVars:
+      # Render asks for these when the blueprint is created.
+      - key: DB_URL # jdbc:postgresql://<direct host, without -pooler>/<database>?sslmode=require
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME # pick one that is hard to guess, because failed sign-ins pause that name
+        sync: false
+      - key: SEC_CONTACT
+        sync: false
+      # Render makes these up. Read the admin password on the service's Environment page.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DEMO_LOGIN
+        value: "true"
+      - key: MONITOR_INTERVAL
+        value: PT15M
+      # Small pools suit the free plan, and idle connections are dropped so that Neon can sleep.
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "5"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+        value: "0"
+      - key: SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT
+        value: "60000"
+      - key: SERVER_TOMCAT_THREADS_MAX
+        value: "20"

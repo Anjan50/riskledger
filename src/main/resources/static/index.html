@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiskLedger</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <form id="login-form">
+    <h1>RiskLedger</h1>
+    <p>Credit risk scores built from the filings companies make to the SEC.</p>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Sign in</button>
+    <button type="button" id="demo" hidden>Look around without an account</button>
+    <p class="error" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <h1>RiskLedger</h1>
+    <span id="live" class="live" role="status"></span>
+    <nav>
+      <button id="add-private">Add private company</button>
+      <a href="swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+      <button id="logout">Sign out</button>
+    </nav>
+  </header>
+  <div class="columns">
+    <section class="portfolio" aria-label="Portfolio">
+      <form id="import-form" class="row">
+        <label>Ticker or CIK <input name="identifier" placeholder="MSFT" required maxlength="10" size="9"></label>
+        <label title="Load only what was filed by this date, then use Check for filings to catch up">As of (optional)
+          <input name="asOf" type="date"></label>
+        <button class="primary">Import from SEC</button>
+      </form>
+      <form id="filter-form" class="row">
+        <label class="grow">Search <input name="q" type="search"></label>
+        <label>Risk <select name="level"><option value="">All</option><option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option><option value="LOW">Low</option></select></label>
+        <label>Sort <select name="sort"><option value="riskScore,desc">Highest risk</option>
+          <option value="riskScore,asc">Lowest risk</option><option value="name,asc">Name</option>
+          <option value="periodEnd,desc">Newest figures</option></select></label>
+      </form>
+      <ol id="companies" class="companies"></ol>
+      <div class="pager"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+      <h2>Activity</h2>
+      <ul id="events" class="events"></ul>
+    </section>
+    <section id="detail" class="detail" aria-label="Company"></section>
+  </div>
+</div>
+
+<dialog id="private-dialog">
+  <form id="private-form">
+    <h2>Add private company</h2>
+    <p>Enter a year of figures in dollars. Leave a field empty if you do not know it.</p>
+    <div class="fields">
+      <label>Company name <input name="name" required maxlength="200"></label>
+      <label>Year ended <input name="periodEnd" type="date" required></label>
+      <label>Annual revenue <input name="annualRevenue" type="number" min="0" step="0.01" required></label>
+      <label>Previous year's revenue <input name="priorYearRevenue" type="number" min="0" step="0.01"></label>
+      <label>Total debt <input name="totalDebt" type="number" min="0" step="0.01" required></label>
+      <label>Shareholder equity <input name="shareholderEquity" type="number" step="0.01"></label>
+      <label>Operating income <input name="operatingIncome" type="number" step="0.01"></label>
+      <label>Interest expense <input name="interestExpense" type="number" min="0" step="0.01"></label>
+      <label>Net income <input name="netIncome" type="number" step="0.01"></label>
+      <label>Current assets <input name="currentAssets" type="number" min="0" step="0.01"></label>
+      <label>Current liabilities <input name="currentLiabilities" type="number" min="0" step="0.01"></label>
+      <label>Payments made on time, % <input name="onTime" type="number" min="0" max="100" step="0.01"></label>
+    </div>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button type="button" id="private-cancel">Cancel</button>
+      <button class="primary">Add and score</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

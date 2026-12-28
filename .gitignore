@@ -1,0 +1,6 @@
+target/
+.local/
+.env
+.idea/
+.vscode/
+*.iml

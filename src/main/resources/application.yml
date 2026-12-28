@@ -1,0 +1,43 @@
+spring:
+  application.name: riskledger
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/riskledger}
+    username: ${DB_USER:riskledger}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.batch_size: 50
+  data.web.pageable:
+    default-page-size: 20
+    max-page-size: 100
+  mvc.problemdetails.enabled: true
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true
+springdoc.swagger-ui.path: /swagger-ui.html
+riskledger:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl: 8h
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD}
+  demo:
+    enabled: ${DEMO_LOGIN:false}
+  sec:
+    data-url: https://data.sec.gov
+    files-url: https://www.sec.gov
+    # SEC asks automated clients to identify themselves with a contact address.
+    contact: ${SEC_CONTACT:}
+    min-interval: 150ms
+  monitor:
+    enabled: ${MONITOR_ENABLED:true}
+    interval: ${MONITOR_INTERVAL:PT5M}
+    initial-delay: ${MONITOR_INITIAL_DELAY:PT15S}
+  seed:
+    # Imported from SEC on first start only, when the database is empty.
+    companies: ${SEED_COMPANIES:MSFT,BA,AAL,CCL,MCD,INTC,AMC,T,MCO,GM,JPM}
