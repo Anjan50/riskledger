@@ -8,6 +8,15 @@ dashboard without a reload.
 **[Open the live demo](https://riskledger-7kct.onrender.com)** and choose **Look around without an account**. It runs on a free
 server that sleeps when idle, so the first visit can take about a minute.
 
+## Watch it
+
+| Project tour, 1.5 minutes | Every endpoint in Postman, 3.5 minutes |
+| --- | --- |
+| [![Play the project tour](docs/project-tour.jpg)](docs/project-tour.mp4) | [![Play the Postman run](docs/postman-api.jpg)](docs/postman-api.mp4) |
+
+Both have captions below the picture and no sound. Company figures come from SEC filings; "ABC Technologies" is a made-up
+private company.
+
 Java 21, Spring Boot 3.5, PostgreSQL 17, Spring Security with JWT, Flyway, JUnit 5, Mockito, OpenAPI, Docker,
 GitHub Actions.
 
@@ -141,6 +150,9 @@ at while the curves were chosen, so this shows the score is sensible, not that i
 | GET | `/api/risk/{companyId}/report` | Latest score, its drivers and what changed | viewer |
 | GET | `/api/events`, `/api/events/stream` | Recent and live events | viewer |
 | POST | `/api/users` | Create a user | admin |
+
+To try them yourself, import [the Postman collection](docs/RiskLedger.postman_collection.json), set `adminPassword` to the
+value in `.env`, and run the requests from top to bottom.
 
 ## Tests
 
