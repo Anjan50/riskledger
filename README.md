@@ -5,6 +5,9 @@ Exchange Commission (SEC EDGAR), turns them into comparable ratios, scores each 
 (riskiest) and keeps the full history. When a company files a new report, it is picked up, scored and pushed to the
 dashboard without a reload.
 
+**[Open the live demo](https://riskledger-7kct.onrender.com)** and choose **Look around without an account**. It runs on a free
+server that sleeps when idle, so the first visit can take about a minute.
+
 Java 21, Spring Boot 3.5, PostgreSQL 17, Spring Security with JWT, Flyway, JUnit 5, Mockito, OpenAPI, Docker,
 GitHub Actions.
 
