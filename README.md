@@ -10,15 +10,15 @@ server that sleeps when idle, so the first visit can take about a minute.
 
 ## Watch it
 
-**Project tour**, 1.5 minutes:
+**Project tour**, 2 minutes, with narration:
 
-https://github.com/user-attachments/assets/f50837a0-f106-4ddb-8f58-0b84dd48badf
+https://github.com/user-attachments/assets/84c4edb8-6c75-42cd-8d84-55fe0f995445
 
-**Every endpoint in Postman**, 3.5 minutes:
+**Every endpoint in Postman**, 3.5 minutes, no sound:
 
 https://github.com/user-attachments/assets/2dac367c-80b0-4c9f-89ee-6e06e100fe06
 
-Both have captions below the picture and no sound. Company figures come from SEC filings; "ABC Technologies" is a made-up
+Both have captions below the picture. Company figures come from SEC filings; "ABC Technologies" is a made-up
 private company. The files are also in [`docs`](docs).
 
 Java 21, Spring Boot 3.5, PostgreSQL 17, Spring Security with JWT, Flyway, JUnit 5, Mockito, OpenAPI, Docker,
