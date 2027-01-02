@@ -10,7 +10,7 @@ server that sleeps when idle, so the first visit can take about a minute.
 
 ## Watch it
 
-**Project tour**, 2 minutes, with narration:
+**Project tour**, 2 minutes, with narration ([also on YouTube](https://youtu.be/szjuM1up508)):
 
 https://github.com/user-attachments/assets/84c4edb8-6c75-42cd-8d84-55fe0f995445
 
